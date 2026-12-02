@@ -1,0 +1,927 @@
+/* ==========================================================================
+   CampusPay INR — Realistic Simulated Payment Gateway Styles
+   Seamlessly themed for Deep Burgundy Pro | Obsidian Titanium | Pearl White
+   ========================================================================== */
+
+/* ---------- Fee Badges on Clubs & Events ---------- */
+.fee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.26rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(48, 209, 88, 0.16), rgba(16, 185, 129, 0.22));
+  border: 1px solid rgba(48, 209, 88, 0.42);
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.fee-pill.fee-free {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.paid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(48, 209, 88, 0.2);
+  border: 1px solid rgba(48, 209, 88, 0.48);
+  color: #30d158;
+}
+
+body[data-theme="pearl"] .paid-badge {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+.refunded-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #f59e0b;
+}
+
+.failed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #f87171;
+}
+
+body[data-theme="pearl"] .failed-badge {
+  color: #dc2626;
+}
+
+/* ---------- CampusPay Checkout Modal Shell ---------- */
+.pg-dialog {
+  max-width: 920px;
+}
+
+.pg-modal {
+  overflow: hidden;
+  border-radius: 28px !important;
+}
+
+.pg-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: 610px;
+}
+
+@media (max-width: 991.98px) {
+  .pg-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+/* Left Summary Rail */
+.pg-summary-col {
+  background: var(--glass-sub);
+  border-right: 1px solid var(--glass-border-subtle);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+@media (max-width: 991.98px) {
+  .pg-summary-col {
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border-subtle);
+  }
+}
+
+.pg-merchant-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #c21e56, #5e0b24);
+  color: #ffffff;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 22px rgba(158, 27, 68, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.pg-verified-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #30d158;
+  letter-spacing: 0.02em;
+}
+
+body[data-theme="pearl"] .pg-verified-tag {
+  color: #15803d;
+}
+
+.pg-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 159, 10, 0.14);
+  border: 1px solid rgba(255, 159, 10, 0.38);
+  color: #ffb340;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-theme="pearl"] .pg-timer-pill {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.pg-order-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+}
+
+.pg-breakdown {
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.pg-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.pg-breakdown-total {
+  border-top: 1px dashed var(--glass-border);
+  padding-top: 0.7rem;
+  margin-top: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--text-main);
+}
+
+.pg-total-amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Promo Code Row */
+.pg-promo-wrap {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.pg-promo-input {
+  font-size: 0.82rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.48rem 0.8rem !important;
+  border-radius: 12px !important;
+}
+
+.pg-chip-btn {
+  border: 1px dashed var(--glass-border);
+  background: var(--glass-sub);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.18rem 0.54rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.pg-chip-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--text-main);
+  background: var(--glass-bg-hover);
+}
+
+/* Demo Outcome Bar */
+.pg-demo-controls {
+  background: var(--glass-bg);
+  border: 1px dashed var(--glass-border);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+}
+
+.pg-outcome-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pg-outcome-btn {
+  border: 1px solid var(--glass-border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pg-outcome-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+}
+
+.pg-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+/* Right Payment Methods Panel */
+.pg-main-col {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pg-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+  .pg-method-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pg-tab-btn {
+  position: relative;
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-sub);
+  color: var(--text-muted);
+  border-radius: 16px;
+  padding: 0.68rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: all 0.25s var(--spring);
+}
+
+.pg-tab-btn i {
+  font-size: 1.15rem;
+}
+
+.pg-tab-btn:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-main);
+}
+
+.pg-tab-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.pg-popular-dot {
+  position: absolute;
+  top: -7px;
+  right: 8px;
+  background: #30d158;
+  color: #06210f;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+/* ---------- UPI Tab: Dynamic QR + Apps + VPA ---------- */
+.pg-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  background: var(--glass-sub);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: 20px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .pg-qr-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.pg-qr-frame {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+  position: relative;
+  width: 138px;
+  height: 138px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pg-qr-frame svg {
+  width: 118px;
+  height: 118px;
+  display: block;
+}
+
+.pg-qr-scanline {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #30d158, transparent);
+  box-shadow: 0 0 8px #30d158;
+  animation: qrScan 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes qrScan {
+  0%, 100% { top: 14px; opacity: 0.35; }
+  50% { top: 122px; opacity: 0.95; }
+}
+
+.pg-upi-apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .pg-upi-apps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pg-upi-app-btn {
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-sub);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 0.62rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s var(--spring);
+}
+
+.pg-upi-app-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.upi-app-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.upi-gpay { background: linear-gradient(135deg, #4285f4, #34a853); }
+.upi-phonepe { background: linear-gradient(135deg, #5f259f, #8b3dff); }
+.upi-paytm { background: linear-gradient(135deg, #00baf2, #002970); }
+.upi-bhim { background: linear-gradient(135deg, #f37021, #008c45); }
+
+.pg-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0.8rem 0;
+}
+
+.pg-divider::before,
+.pg-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border-subtle);
+}
+
+.pg-vpa-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #30d158;
+  margin-top: 0.4rem;
+}
+
+body[data-theme="pearl"] .pg-vpa-verified {
+  color: #15803d;
+}
+
+/* ---------- Card Tab: Interactive 3D Flipping Credit Card ---------- */
+.pg-card-scene {
+  perspective: 1100px;
+  width: 100%;
+  max-width: 340px;
+  height: 186px;
+  margin: 0 auto 1.1rem;
+}
+
+.pg-card-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--spring);
+}
+
+.pg-card-3d.flipped {
+  transform: rotateY(180deg);
+}
+
+.pg-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 1.15rem 1.3rem;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2a0a18 0%, #6d1433 48%, #18060e 100%);
+  border: 1px solid rgba(255, 224, 232, 0.3);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35), inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.pg-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.14) 48%, transparent 72%);
+  pointer-events: none;
+}
+
+.pg-card-face.net-visa {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0b1120 100%);
+}
+
+.pg-card-face.net-mastercard {
+  background: linear-gradient(135deg, #1c1917 0%, #9a3412 52%, #18181b 100%);
+}
+
+.pg-card-face.net-rupay {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #1e3a8a 100%);
+}
+
+.pg-card-face.net-amex {
+  background: linear-gradient(135deg, #1e293b 0%, #0369a1 55%, #0f172a 100%);
+}
+
+.pg-card-back {
+  transform: rotateY(180deg);
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.pg-card-magstripe {
+  height: 38px;
+  background: rgba(0, 0, 0, 0.78);
+  margin-top: 22px;
+  width: 100%;
+}
+
+.pg-card-cvv-strip {
+  margin: 18px 20px 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+}
+
+.pg-emv-chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fde68a, #d97706 60%, #fef3c7);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  position: relative;
+}
+
+.pg-card-number-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.08rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.pg-net-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Netbanking & Wallet Grids ---------- */
+.pg-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .pg-bank-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pg-bank-tile {
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-sub);
+  color: var(--text-main);
+  border-radius: 16px;
+  padding: 0.75rem 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.22s var(--spring);
+  text-align: left;
+}
+
+.pg-bank-tile:hover {
+  background: var(--glass-bg-hover);
+}
+
+.pg-bank-tile.selected {
+  border-color: var(--accent-color);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 0 0 2px rgba(255, 107, 139, 0.22);
+}
+
+.bank-mono {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.pg-wallet-option {
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-sub);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  margin-bottom: 0.65rem;
+}
+
+.pg-wallet-option:hover {
+  background: var(--glass-bg-hover);
+}
+
+.pg-wallet-option.selected {
+  border-color: var(--accent-color);
+  background: var(--glass-bg-hover);
+  box-shadow: 0 0 0 2px rgba(255, 107, 139, 0.22);
+}
+
+/* ---------- 3D Secure 2.0 OTP & UPI PIN Screens ---------- */
+.pg-stage-view {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  animation: pgFadeSlide 0.35s var(--spring);
+}
+
+.pg-stage-view.active {
+  display: flex;
+}
+
+@keyframes pgFadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pg-acs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--glass-sub);
+  border: 1px solid var(--glass-border-subtle);
+  margin-bottom: 1rem;
+}
+
+.pg-sms-banner {
+  background: linear-gradient(135deg, rgba(48, 209, 88, 0.16), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(48, 209, 88, 0.45);
+  border-radius: 16px;
+  padding: 0.78rem 0.95rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: smsSlideIn 0.45s var(--spring-bounce);
+}
+
+@keyframes smsSlideIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pg-otp-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.pg-otp-digit {
+  width: 46px;
+  height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid var(--glass-border);
+  background: var(--glass-sub);
+  color: var(--text-main);
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.pg-otp-digit:focus {
+  border-color: var(--accent-color);
+  background: var(--glass-bg-hover);
+  transform: translateY(-2px);
+}
+
+/* UPI PIN Dots & Keypad */
+.pg-pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.pg-pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border);
+  background: transparent;
+  transition: all 0.18s var(--spring);
+}
+
+.pg-pin-dot.filled {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: scale(1.15);
+}
+
+.pg-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.5rem auto 1rem;
+}
+
+.pg-key {
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--glass-sub);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pg-key:hover {
+  background: var(--glass-bg-hover);
+}
+
+.pg-key:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Processing Spinner & Stepper ---------- */
+.pg-orbital {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid var(--glass-border-subtle);
+  border-top-color: var(--accent-color);
+  border-right-color: #30d158;
+  animation: pgSpin 0.85s linear infinite;
+  margin: 0 auto 1.2rem;
+}
+
+@keyframes pgSpin {
+  to { transform: rotate(360deg); }
+}
+
+.pg-step-list {
+  max-width: 310px;
+  margin: 1rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.pg-step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.pg-step-item.active,
+.pg-step-item.done {
+  opacity: 1;
+  color: var(--text-main);
+}
+
+.pg-step-item.done i {
+  color: #30d158;
+}
+
+/* ---------- Official Receipt & Animated Checkmark ---------- */
+.pg-check-svg {
+  width: 66px;
+  height: 66px;
+  display: block;
+  margin: 0 auto 0.75rem;
+}
+
+.pg-check-circle {
+  stroke: #30d158;
+  stroke-width: 3;
+  fill: rgba(48, 209, 88, 0.12);
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeDraw 0.6s var(--spring) forwards;
+}
+
+.pg-check-mark {
+  stroke: #30d158;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: strokeDraw 0.38s 0.42s var(--spring) forwards;
+}
+
+@keyframes strokeDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.receipt-sheet {
+  background: var(--glass-sub);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 1.35rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.receipt-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.42rem 0;
+  font-size: 0.83rem;
+  border-bottom: 1px dashed var(--glass-border-subtle);
+  gap: 0.75rem;
+}
+
+.receipt-kv:last-child {
+  border-bottom: none;
+}
+
+/* Campus Wallet Banner in My Activity */
+.wallet-mini-card {
+  background: var(--pass-bg);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 224, 232, 0.32);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  margin-bottom: 1.25rem;
+}
+
+.pg-error-text {
+  color: #ff6b6b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+body[data-theme="pearl"] .pg-error-text {
+  color: #dc2626;
+}

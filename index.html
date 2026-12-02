@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusPulse | Online Campus Club &amp; Activity Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="payment.css" />
+</head>
+<body data-theme="burgundy">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top-Center Morphing Dynamic Island -->
+  <div id="dynamicIsland" class="dynamic-island" role="status" aria-live="polite">
+    <span class="island-dot"></span>
+    <span id="islandMsg">CampusPulse Ready</span>
+  </div>
+
+  <!-- Ambient Liquid Glass Wallpaper Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+  </div>
+
+  <!-- Main App Shell (Scales back smoothly for iOS Sheet Depth when modals open) -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Floating iOS 26 Liquid Glass Navbar -->
+    <div class="nav-wrapper sticky-top pt-3 px-3">
+      <nav id="mainNav" class="navbar navbar-expand-lg liquid-nav container rounded-pill px-3 px-lg-4 py-2">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2 brand-link" href="#">
+          <span class="brand-badge">
+            <i class="bi bi-sparkles"></i>
+          </span>
+          <span>CampusPulse</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4 nav-toggler-icon-custom"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link px-3" href="#clubs">Clubs</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#events">Events</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#sdg">SDG 9.5</a></li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+            <!-- 3-Option Animated Theme Pill Switcher: Burgundy | Obsidian | Pearl -->
+            <div class="theme-pill-switcher" id="themeSwitcher" role="tablist" aria-label="Theme Mode">
+              <div class="theme-pill-thumb" id="themeThumb" aria-hidden="true"></div>
+              <button type="button" class="theme-opt active" data-theme-target="burgundy">
+                <span class="swatch-dot swatch-burgundy"></span> Burgundy
+              </button>
+              <button type="button" class="theme-opt" data-theme-target="obsidian">
+                <span class="swatch-dot swatch-obsidian"></span> Obsidian
+              </button>
+              <button type="button" class="theme-opt" data-theme-target="pearl">
+                <span class="swatch-dot swatch-pearl"></span> Pearl
+              </button>
+            </div>
+
+            <button class="btn btn-liquid-primary btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 magnetic"
+                    data-bs-toggle="offcanvas" data-bs-target="#myActivityDrawer" type="button">
+              <i class="bi bi-person-circle"></i>
+              <span>My Activity</span>
+              <span id="activityBadge" class="count-pill">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section py-5">
+      <div class="container py-3 py-lg-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="liquid-badge d-inline-flex align-items-center gap-2 mb-3 reveal-z">
+              <span class="live-dot"></span>
+              <span>SRM TRP Engineering College &bull; Crafted by <strong>Shahin Shiffa</strong></span>
+            </div>
+
+            <h1 class="display-4 fw-bold hero-title mb-3">
+              <span class="split-line"><span>Online Campus Club &amp;</span></span>
+              <span class="split-line"><span class="hero-accent">Activity Portal.</span></span>
+            </h1>
+
+            <p class="lead text-muted-glass mb-4 pe-lg-4 reveal-z">
+              Discover student clubs, propose new R&amp;D initiatives, and reserve seats for workshops &amp; hackathons aligned with UN SDG Target 9.5—now featuring instant <strong>CampusPay INR</strong> checkout (UPI, Cards, Netbanking &amp; Digital Receipts).
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 reveal-z">
+              <a href="#clubs" class="btn btn-liquid-primary btn-lg rounded-pill px-4 magnetic ripple-btn">
+                Explore Clubs <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <button class="btn btn-liquid-clear btn-lg rounded-pill px-4 magnetic ripple-btn"
+                      data-bs-toggle="modal" data-bs-target="#proposeModal" type="button">
+                <i class="bi bi-plus-circle me-1"></i> Propose a Club
+              </button>
+            </div>
+          </div>
+
+          <!-- iOS 26 Control Center Bento Stats -->
+          <div class="col-lg-5 reveal-z">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-burgundy mx-auto mb-3">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                  </div>
+                  <h2 id="statClubs" class="fw-bold mb-1" data-count="6">0</h2>
+                  <small class="text-muted-glass">Active Clubs</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-rose mx-auto mb-3">
+                    <i class="bi bi-people-fill"></i>
+                  </div>
+                  <h2 id="statMembers" class="fw-bold mb-1" data-count="420">0</h2>
+                  <small class="text-muted-glass">Student Members</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-emerald mx-auto mb-3">
+                    <i class="bi bi-calendar2-week-fill"></i>
+                  </div>
+                  <h2 id="statEvents" class="fw-bold mb-1" data-count="4">0</h2>
+                  <small class="text-muted-glass">Upcoming Events</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="liquid-tile rim-trace tilt-card p-4 text-center h-100">
+                  <div class="bento-icon icon-champagne mx-auto mb-3">
+                    <i class="bi bi-shield-check"></i>
+                  </div>
+                  <h2 class="fw-bold mb-1">INR</h2>
+                  <small class="text-muted-glass">CampusPay UPI</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Clubs Directory Section -->
+    <section id="clubs" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 reveal-z">
+          <div>
+            <span class="eyebrow-tag">DIRECTORY</span>
+            <h2 class="fw-bold section-title mb-1">Campus Clubs</h2>
+            <p class="text-muted-glass mb-0">Inspect club details, filter by category, or join securely with CampusPay INR.</p>
+          </div>
+          <div class="liquid-search-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="clubSearch" class="liquid-search-input" placeholder="Search clubs, AI, cloud, design..." autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Elastic Sliding Category Segmented Control -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 reveal-z">
+          <div class="liquid-segmented" id="categoryFilters" role="tablist">
+            <div class="segment-thumb" id="segmentThumb" aria-hidden="true"></div>
+            <button class="segment-btn active" data-category="All" type="button">All</button>
+            <button class="segment-btn" data-category="Technical & AI" type="button">Technical &amp; AI</button>
+            <button class="segment-btn" data-category="Innovation & R&D" type="button">Innovation &amp; R&amp;D</button>
+            <button class="segment-btn" data-category="Cultural" type="button">Cultural</button>
+            <button class="segment-btn" data-category="Sports" type="button">Sports</button>
+          </div>
+          <span id="clubCountLabel" class="small text-muted-glass"></span>
+        </div>
+
+        <!-- Clubs Grid -->
+        <div class="row g-4" id="clubsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section id="events" class="py-5">
+      <div class="container">
+        <div class="mb-4 reveal-z">
+          <span class="eyebrow-tag">CALENDAR</span>
+          <h2 class="fw-bold section-title mb-1">Upcoming Events</h2>
+          <p class="text-muted-glass mb-0">Live seat availability, hackathon countdown, and instant CampusPay registration with GST receipts.</p>
+        </div>
+        <div class="row g-4" id="eventsContainer"></div>
+      </div>
+    </section>
+
+    <!-- SDG 9.5 Spotlight Section -->
+    <section id="sdg" class="py-5">
+      <div class="container reveal-z">
+        <div class="liquid-tile rim-trace p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <span class="sdg-chip mb-3 d-inline-flex align-items-center gap-2">
+                <i class="bi bi-globe-americas"></i> UN SDG 9 &bull; Target 9.5 (Level 2: Design Alignment)
+              </span>
+              <h2 class="fw-bold mb-3">Advancing Student Research &amp; Technological Innovation</h2>
+              <p class="text-muted-glass mb-0">
+                United Nations SDG Target 9.5 focuses on enhancing scientific research and upgrading technological capabilities. CampusPulse unites students across CSE, AI&amp;DS, CSE AI&amp;ML, and IT with R&amp;D clubs, hackathons, and open-source teams to accelerate student-led innovation.
+              </p>
+            </div>
+            <div class="col-lg-4">
+              <div class="liquid-subtile p-4">
+                <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                  <i class="bi bi-stars accent-icon"></i> Portal Impact
+                </div>
+                <ul class="list-unstyled small text-muted-glass mb-0 d-flex flex-column gap-2">
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>Unified R&amp;D and club discovery</li>
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>Student-driven club proposals</li>
+                  <li><i class="bi bi-check2 me-2 accent-icon"></i>Paperless digital passes &amp; UPI receipts</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-4 border-top border-liquid">
+      <div class="container text-center">
+        <p class="mb-1 fw-bold">Online Campus Club &amp; Activity Portal (CampusPulse)</p>
+        <p class="mb-1 small text-muted-glass">
+          Designed &amp; Developed by <strong>Shahin Shiffa</strong> &bull; Course: 2611CSSJ102 (Web Essentials)
+        </p>
+        <p class="mb-0 small text-muted-glass opacity-75">
+          SRM TRP Engineering College, Tiruchirappalli &bull; AY 2026–2027 &bull; CampusPay INR Simulated Gateway
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /#appShell -->
+
+  <!-- Club Details Modal -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <div>
+            <span id="detailCategory" class="cat-chip mb-2 d-inline-block"></span>
+            <h5 id="detailTitle" class="modal-title fw-bold mb-0"></h5>
+          </div>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="detailDesc" class="text-muted-glass mb-3"></p>
+          <div class="liquid-subtile p-3 mb-2 small d-flex flex-column gap-2">
+            <div><i class="bi bi-person-badge me-2 accent-icon"></i><strong>Club Lead:</strong> <span id="detailLead"></span></div>
+            <div><i class="bi bi-clock me-2 accent-icon"></i><strong>Meetings:</strong> <span id="detailSchedule"></span></div>
+            <div><i class="bi bi-lightbulb me-2 accent-icon"></i><strong>Focus Areas:</strong> <span id="detailTags"></span></div>
+            <div><i class="bi bi-currency-rupee me-2 accent-icon"></i><strong>Semester Fee:</strong> <span id="detailFee" class="fw-bold"></span></div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="detailJoinBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Join Club</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join Club Modal -->
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">
+              Join <span id="modalClubName" class="hero-accent"></span>
+            </h5>
+            <div class="small text-muted-glass mt-1" id="joinFeeNotice"></div>
+          </div>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="joinClubForm">
+          <div class="modal-body">
+            <input type="hidden" id="modalClubId" />
+            <div class="mb-3">
+              <label for="studentName" class="form-label small text-muted-glass">Full Name</label>
+              <input type="text" id="studentName" class="form-control liquid-input" value="Shahin Shiffa" required placeholder="e.g., Shahin Shiffa" />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="studentRegNo" class="form-label small text-muted-glass">Register Number</label>
+                <input type="text" id="studentRegNo" class="form-control liquid-input" value="814726104001" required placeholder="e.g., 814726104001" />
+              </div>
+              <div class="col-md-6">
+                <label for="studentDept" class="form-label small text-muted-glass">Department</label>
+                <select id="studentDept" class="form-select liquid-input" required>
+                  <option value="CSE">CSE</option>
+                  <option value="AI&DS">AI&amp;DS</option>
+                  <option value="CSE AI&ML">CSE AI&amp;ML</option>
+                  <option value="IT">IT</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="studentEmail" class="form-label small text-muted-glass">College Email</label>
+              <input type="email" id="studentEmail" class="form-control liquid-input" value="shahin@trp.srmtrichy.edu.in" required placeholder="shahin@trp.srmtrichy.edu.in" />
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="joinSubmitBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Proceed to Pay</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Propose New Club Modal -->
+  <div class="modal fade" id="proposeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">Propose a New Campus Club</h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="proposeClubForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="newClubName" class="form-label small text-muted-glass">Club Name</label>
+              <input type="text" id="newClubName" class="form-control liquid-input" required placeholder="e.g., Robotics &amp; Autonomous Systems Lab" />
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="newClubCategory" class="form-label small text-muted-glass">Category</label>
+                <select id="newClubCategory" class="form-select liquid-input" required>
+                  <option value="Technical & AI">Technical &amp; AI</option>
+                  <option value="Innovation & R&D">Innovation &amp; R&amp;D</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="newClubFee" class="form-label small text-muted-glass">Semester Fee (INR ₹)</label>
+                <input type="number" id="newClubFee" class="form-control liquid-input" min="0" max="5000" value="149" required placeholder="0 for Free" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="newClubLead" class="form-label small text-muted-glass">Proposed Lead</label>
+              <input type="text" id="newClubLead" class="form-control liquid-input" value="Shahin Shiffa" required placeholder="e.g., Shahin Shiffa (CSE)" />
+            </div>
+            <div class="mb-3">
+              <label for="newClubDesc" class="form-label small text-muted-glass">Short Description</label>
+              <textarea id="newClubDesc" class="form-control liquid-input" rows="2" required placeholder="What will students build or learn?"></textarea>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="newClubSdg" checked />
+              <label class="form-check-label small text-muted-glass" for="newClubSdg">
+                Aligned with UN SDG 9.5 (Research &amp; Innovation)
+              </label>
+            </div>
+          </div>
+          <div class="modal-footer border-liquid">
+            <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">Launch Club</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Activity Liquid Offcanvas -->
+  <div class="offcanvas offcanvas-end liquid-offcanvas" tabindex="-1" id="myActivityDrawer">
+    <div class="offcanvas-header border-bottom border-liquid">
+      <h5 class="offcanvas-title fw-bold d-flex align-items-center gap-2">
+        <i class="bi bi-person-badge accent-icon"></i> My Campus Activity
+      </h5>
+      <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="liquid-subtile p-3 mb-3 d-flex align-items-center gap-3">
+        <div class="bento-icon icon-burgundy flex-shrink-0" style="width: 46px; height: 46px; font-size: 0.95rem;">
+          <span class="fw-bold">SS</span>
+        </div>
+        <div>
+          <div class="fw-semibold" id="drawerStudentName">Shahin Shiffa</div>
+          <div class="small text-muted-glass">Computing Branches &bull; Sem 01</div>
+        </div>
+      </div>
+
+      <!-- SRM Campus Smart Wallet Mini-Card -->
+      <div class="wallet-mini-card">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <div style="font-size: 0.66rem; letter-spacing: 0.1em; opacity: 0.8;" class="text-uppercase fw-semibold">SRM CampusPay Wallet</div>
+            <div class="fs-4 fw-bold" id="drawerWalletBalance">₹2,500.00</div>
+          </div>
+          <button type="button" id="topupWalletBtn" class="btn btn-sm rounded-pill px-3 py-1" style="background: rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.35); font-size:0.74rem; font-weight:600;">
+            <i class="bi bi-plus-lg me-1"></i>Add ₹500
+          </button>
+        </div>
+        <div class="d-flex justify-content-between align-items-center" style="font-size: 0.72rem; opacity: 0.82;">
+          <span>Total Paid: <strong id="drawerTotalSpent">₹0.00</strong></span>
+          <span><i class="bi bi-shield-lock-fill me-1"></i>Simulated INR</span>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="eyebrow-tag mb-3">JOINED CLUBS</h6>
+        <div id="myClubsList"></div>
+      </div>
+      <div class="mb-4">
+        <h6 class="eyebrow-tag mb-3">EVENT RSVPS</h6>
+        <div id="myEventsList"></div>
+      </div>
+      <div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="eyebrow-tag mb-0">PAYMENT HISTORY</h6>
+          <span class="small text-muted-glass" id="drawerTxnCount">0 txns</span>
+        </div>
+        <div id="myTransactionsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CAMPUSPAY INR — ULTRA-REALISTIC SIMULATED PAYMENT GATEWAY MODAL
+       ====================================================================== -->
+  <div class="modal fade" id="paymentGatewayModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered pg-dialog">
+      <div class="modal-content liquid-modal pg-modal">
+        <div class="pg-layout">
+
+          <!-- LEFT RAIL: Merchant Summary, Promo Code, INR Breakdown & Demo Simulator -->
+          <div class="pg-summary-col">
+            <div class="d-flex flex-column gap-3">
+              <!-- Merchant Brand Header -->
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="pg-merchant-logo">
+                    <i class="bi bi-shield-fill-check"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold lh-sm">CampusPay</div>
+                    <div class="pg-verified-tag">
+                      <i class="bi bi-patch-check-fill"></i> SRM TRP Verified
+                    </div>
+                  </div>
+                </div>
+                <div class="pg-timer-pill" title="Checkout Session Timer">
+                  <i class="bi bi-clock-history"></i>
+                  <span id="pgSessionTimer">09:59</span>
+                </div>
+              </div>
+
+              <!-- Order Item Card -->
+              <div class="pg-order-card">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="cat-chip" id="pgOrderBadge">Club Membership</span>
+                  <span class="fw-mono text-muted-glass" style="font-size: 0.7rem;" id="pgOrderId">ORD-2026-0000</span>
+                </div>
+                <div class="fw-bold mt-1" id="pgItemTitle">AI &amp; Machine Learning Guild</div>
+                <div class="small text-muted-glass mt-1" id="pgItemSubtitle">Semester Membership &bull; AY 2026–2027</div>
+                <div class="mt-2 pt-2 border-top border-liquid small d-flex justify-content-between align-items-center">
+                  <span class="text-muted-glass"><i class="bi bi-person me-1 accent-icon"></i><span id="pgPayerSummary">Shahin Shiffa</span></span>
+                  <span class="fw-mono text-muted-glass" style="font-size: 0.7rem;" id="pgPayerReg">814726104001</span>
+                </div>
+              </div>
+
+              <!-- Promo Code Box -->
+              <div>
+                <div class="pg-promo-wrap">
+                  <input type="text" id="pgPromoInput" class="form-control liquid-input pg-promo-input" placeholder="Promo code (e.g. SRM20)" autocomplete="off" />
+                  <button type="button" id="pgApplyPromoBtn" class="btn btn-liquid-clear btn-sm rounded-3 px-3">Apply</button>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mt-2 align-items-center">
+                  <span style="font-size: 0.66rem;" class="text-muted-glass me-1">Try:</span>
+                  <button type="button" class="pg-chip-btn" data-promo-code="SRM20">SRM20 (20% off)</button>
+                  <button type="button" class="pg-chip-btn" data-promo-code="SDG95">SDG95 (₹50 off)</button>
+                  <button type="button" class="pg-chip-btn" data-promo-code="FREE100">FREE100</button>
+                </div>
+                <div id="pgPromoFeedback" class="small mt-1" style="min-height: 18px;"></div>
+              </div>
+
+              <!-- INR Price Breakdown -->
+              <div class="pg-breakdown">
+                <div class="pg-breakdown-row">
+                  <span>Base Fee</span>
+                  <span id="pgBaseAmount" class="fw-semibold">₹199.00</span>
+                </div>
+                <div class="pg-breakdown-row d-none" id="pgDiscountRow">
+                  <span class="text-success fw-semibold">Promo Discount (<span id="pgAppliedCode"></span>)</span>
+                  <span id="pgDiscountAmount" class="text-success fw-semibold">-₹0.00</span>
+                </div>
+                <div class="pg-breakdown-row">
+                  <span>Platform / UPI Fee</span>
+                  <span class="text-success fw-semibold">₹0.00 <small class="opacity-75">(Waived)</small></span>
+                </div>
+                <div class="pg-breakdown-row" style="font-size: 0.74rem;">
+                  <span>GST (18% Included)</span>
+                  <span id="pgGstAmount">₹30.36</span>
+                </div>
+                <div class="pg-breakdown-total">
+                  <div>
+                    <div class="fw-bold small">Total Payable</div>
+                    <div style="font-size: 0.68rem;" class="text-muted-glass">INR (Indian Rupee)</div>
+                  </div>
+                  <div class="pg-total-amount" id="pgTotalAmount">₹199.00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Demo Outcome Switcher & Trust Badges -->
+            <div class="d-flex flex-column gap-2">
+              <div class="pg-demo-controls">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span style="font-size: 0.66rem; letter-spacing: 0.06em;" class="text-uppercase fw-bold text-muted-glass">
+                    <i class="bi bi-sliders me-1 accent-icon"></i>Demo Mode Outcome
+                  </span>
+                  <button type="button" id="pgSoundToggle" class="pg-outcome-btn active" title="Toggle Payment Sound">
+                    <i class="bi bi-volume-up-fill"></i> Sound
+                  </button>
+                </div>
+                <div class="pg-outcome-pills" id="pgOutcomePills">
+                  <button type="button" class="pg-outcome-btn active" data-outcome="success">Auto Success</button>
+                  <button type="button" class="pg-outcome-btn" data-outcome="declined">Bank Declined</button>
+                  <button type="button" class="pg-outcome-btn" data-outcome="insufficient">Low Balance</button>
+                  <button type="button" class="pg-outcome-btn" data-outcome="timeout">UPI Timeout</button>
+                </div>
+              </div>
+
+              <div class="pg-trust-strip">
+                <span><i class="bi bi-lock-fill me-1 text-success"></i>256-bit TLS</span>
+                <span>NPCI UPI 2.0</span>
+                <span>PCI-DSS Sim</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Payment Methods / 3DS OTP / UPI PIN / Processing / Failure -->
+          <div class="pg-main-col">
+            <!-- Header Bar with Close Button -->
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-liquid">
+              <div>
+                <h5 class="fw-bold mb-0" id="pgRightHeading">Choose Payment Method</h5>
+                <div class="small text-muted-glass" id="pgRightSubheading">Instant confirmation &bull; Zero convenience fee</div>
+              </div>
+              <button type="button" id="pgCloseBtn" class="btn-close modal-close-adaptive" aria-label="Close Payment"></button>
+            </div>
+
+            <!-- STAGE 1: METHOD SELECTION VIEW -->
+            <div id="pgMethodView" class="pg-stage-view active justify-content-start">
+              <!-- Method Tabs -->
+              <div class="pg-method-tabs" role="tablist">
+                <button type="button" class="pg-tab-btn active" data-pg-tab="upi">
+                  <span class="pg-popular-dot">Fastest</span>
+                  <i class="bi bi-qr-code-scan"></i>
+                  <span>UPI / QR</span>
+                </button>
+                <button type="button" class="pg-tab-btn" data-pg-tab="card">
+                  <i class="bi bi-credit-card-2-front"></i>
+                  <span>Card</span>
+                </button>
+                <button type="button" class="pg-tab-btn" data-pg-tab="netbanking">
+                  <i class="bi bi-bank"></i>
+                  <span>Netbanking</span>
+                </button>
+                <button type="button" class="pg-tab-btn" data-pg-tab="wallet">
+                  <i class="bi bi-wallet2"></i>
+                  <span>Wallets</span>
+                </button>
+              </div>
+
+              <!-- 100% Free Waiver Banner (Shown when FREE100 makes total ₹0) -->
+              <div id="pgZeroWaiverPanel" class="d-none text-center py-4">
+                <div class="bento-icon icon-emerald mx-auto mb-3"><i class="bi bi-gift-fill"></i></div>
+                <h5 class="fw-bold mb-1">100% Scholarship Waiver Applied!</h5>
+                <p class="small text-muted-glass mb-4">Total payable is <strong>₹0.00</strong>. No payment instrument is needed.</p>
+                <button type="button" id="pgConfirmZeroBtn" class="btn btn-liquid-primary rounded-pill px-5 py-2 ripple-btn">
+                  Complete Free Registration <i class="bi bi-check2-circle ms-1"></i>
+                </button>
+              </div>
+
+              <!-- TAB 1: UPI / QR -->
+              <div id="pgTab-upi" class="pg-tab-pane">
+                <!-- Dynamic UPI QR Card -->
+                <div class="pg-qr-card">
+                  <div class="pg-qr-frame">
+                    <div id="pgQrSvgWrap"></div>
+                    <div class="pg-qr-scanline"></div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="d-flex align-items-center justify-content-between justify-content-sm-start gap-2 mb-1">
+                      <span class="fw-bold small">Scan with any UPI App</span>
+                      <span class="pg-timer-pill" style="font-size: 0.66rem; padding: 0.14rem 0.48rem;">
+                        QR: <span id="pgQrTimer">04:59</span>
+                      </span>
+                    </div>
+                    <p class="text-muted-glass mb-2" style="font-size: 0.76rem;">
+                      Merchant VPA: <span class="fw-mono fw-semibold">campuspulse@srmtrp</span>
+                    </p>
+                    <button type="button" id="pgSimulateQrScanBtn" class="btn btn-liquid-primary btn-sm rounded-pill px-3 py-1 ripple-btn">
+                      <i class="bi bi-upc-scan me-1"></i>Simulate Scan &amp; Pay <span class="pg-btn-amt">₹199.00</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick UPI App Intents -->
+                <div class="small fw-semibold text-muted-glass mb-2">Pay instantly via UPI App</div>
+                <div class="pg-upi-apps">
+                  <button type="button" class="pg-upi-app-btn" data-upi-app="Google Pay">
+                    <span class="upi-app-dot upi-gpay">G</span> GPay
+                  </button>
+                  <button type="button" class="pg-upi-app-btn" data-upi-app="PhonePe">
+                    <span class="upi-app-dot upi-phonepe">Pe</span> PhonePe
+                  </button>
+                  <button type="button" class="pg-upi-app-btn" data-upi-app="Paytm UPI">
+                    <span class="upi-app-dot upi-paytm">P</span> Paytm
+                  </button>
+                  <button type="button" class="pg-upi-app-btn" data-upi-app="BHIM UPI">
+                    <span class="upi-app-dot upi-bhim">B</span> BHIM
+                  </button>
+                </div>
+
+                <div class="pg-divider">Or enter UPI ID / VPA</div>
+
+                <!-- Enter UPI ID with Live Verify -->
+                <div class="d-flex gap-2">
+                  <input type="text" id="pgUpiIdInput" class="form-control liquid-input" placeholder="e.g. shahin@okhdfcbank" autocomplete="off" />
+                  <button type="button" id="pgVerifyVpaBtn" class="btn btn-liquid-clear rounded-pill px-3 flex-shrink-0">Verify</button>
+                </div>
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                  <button type="button" class="pg-chip-btn" data-vpa-suffix="@okhdfcbank">@okhdfcbank</button>
+                  <button type="button" class="pg-chip-btn" data-vpa-suffix="@ybl">@ybl</button>
+                  <button type="button" class="pg-chip-btn" data-vpa-suffix="@oksbi">@oksbi</button>
+                  <button type="button" class="pg-chip-btn" data-vpa-suffix="@paytm">@paytm</button>
+                </div>
+                <div id="pgVpaStatus"></div>
+
+                <button type="button" id="pgPayUpiIdBtn" class="btn btn-liquid-primary w-100 rounded-pill py-2 mt-3 ripple-btn">
+                  Verify &amp; Pay <span class="pg-btn-amt">₹199.00</span> via UPI
+                </button>
+              </div>
+
+              <!-- TAB 2: CREDIT / DEBIT CARD -->
+              <div id="pgTab-card" class="pg-tab-pane d-none">
+                <!-- Interactive 3D Flipping Card -->
+                <div class="pg-card-scene">
+                  <div class="pg-card-3d" id="pgCard3d">
+                    <!-- Front -->
+                    <div class="pg-card-face" id="pgCardFront">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div class="pg-emv-chip"></div>
+                        <div class="d-flex align-items-center gap-2">
+                          <i class="bi bi-wifi fs-5 opacity-75" style="transform: rotate(90deg);"></i>
+                          <span class="pg-net-badge" id="pgCardNetBadge">CARD</span>
+                        </div>
+                      </div>
+                      <div class="pg-card-number-display" id="pgCardNumDisplay">•••• •••• •••• ••••</div>
+                      <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                          <div style="font-size: 0.58rem; opacity: 0.7;" class="text-uppercase">Card Holder</div>
+                          <div class="small fw-semibold text-uppercase" id="pgCardNameDisplay">SHAHIN SHIFFA</div>
+                        </div>
+                        <div class="text-end">
+                          <div style="font-size: 0.58rem; opacity: 0.7;" class="text-uppercase">Expires</div>
+                          <div class="small fw-semibold fw-mono" id="pgCardExpDisplay">MM/YY</div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Back -->
+                    <div class="pg-card-face pg-card-back" id="pgCardBack">
+                      <div class="pg-card-magstripe"></div>
+                      <div class="pg-card-cvv-strip">
+                        <span style="font-size: 0.65rem; font-weight: 500; opacity: 0.65;">AUTHORIZED SIGNATURE</span>
+                        <span id="pgCardCvvDisplay">•••</span>
+                      </div>
+                      <div class="px-3 mt-3" style="font-size: 0.62rem; opacity: 0.72;">
+                        Protected by 3D Secure 2.0 &bull; RuPay / Visa / Mastercard Tokenization (Simulated Demo)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 1-Click Test Card Autofill -->
+                <div class="d-flex flex-wrap align-items-center justify-content-center gap-1 mb-3">
+                  <span style="font-size: 0.68rem;" class="text-muted-glass me-1">Autofill Test Card:</span>
+                  <button type="button" class="pg-chip-btn" data-test-card="visa">Visa (Success)</button>
+                  <button type="button" class="pg-chip-btn" data-test-card="rupay">RuPay (Success)</button>
+                  <button type="button" class="pg-chip-btn" data-test-card="mastercard">Mastercard</button>
+                  <button type="button" class="pg-chip-btn" data-test-card="decline">Decline Test</button>
+                </div>
+
+                <form id="pgCardForm" novalidate>
+                  <div class="mb-2">
+                    <label class="form-label small text-muted-glass mb-1">Card Number</label>
+                    <input type="text" id="pgCardNumber" class="form-control liquid-input fw-mono" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="off" />
+                  </div>
+                  <div class="row g-2 mb-2">
+                    <div class="col-6">
+                      <label class="form-label small text-muted-glass mb-1">Expiry (MM/YY)</label>
+                      <input type="text" id="pgCardExpiry" class="form-control liquid-input fw-mono" maxlength="5" placeholder="12/28" autocomplete="off" />
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label small text-muted-glass mb-1">CVV / CVC</label>
+                      <input type="password" id="pgCardCvv" class="form-control liquid-input fw-mono" maxlength="4" placeholder="•••" autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small text-muted-glass mb-1">Name on Card</label>
+                    <input type="text" id="pgCardHolder" class="form-control liquid-input" value="SHAHIN SHIFFA" placeholder="Name printed on card" />
+                  </div>
+                  <div id="pgCardError" class="pg-error-text mb-2"></div>
+                  <button type="submit" class="btn btn-liquid-primary w-100 rounded-pill py-2 ripple-btn">
+                    <i class="bi bi-lock-fill me-1"></i>Pay <span class="pg-btn-amt">₹199.00</span> Securely
+                  </button>
+                </form>
+              </div>
+
+              <!-- TAB 3: NETBANKING -->
+              <div id="pgTab-netbanking" class="pg-tab-pane d-none">
+                <div class="small fw-semibold text-muted-glass mb-2">Popular Indian Banks</div>
+                <div class="pg-bank-grid" id="pgBankGrid">
+                  <button type="button" class="pg-bank-tile selected" data-bank="State Bank of India (SBI)">
+                    <span class="bank-mono" style="background:#1d4ed8;">SBI</span>
+                    <span>SBI</span>
+                  </button>
+                  <button type="button" class="pg-bank-tile" data-bank="HDFC Bank">
+                    <span class="bank-mono" style="background:#004c8f;">HD</span>
+                    <span>HDFC Bank</span>
+                  </button>
+                  <button type="button" class="pg-bank-tile" data-bank="ICICI Bank">
+                    <span class="bank-mono" style="background:#b45309;">IC</span>
+                    <span>ICICI Bank</span>
+                  </button>
+                  <button type="button" class="pg-bank-tile" data-bank="Axis Bank">
+                    <span class="bank-mono" style="background:#97144d;">AX</span>
+                    <span>Axis Bank</span>
+                  </button>
+                  <button type="button" class="pg-bank-tile" data-bank="Kotak Mahindra Bank">
+                    <span class="bank-mono" style="background:#dc2626;">KM</span>
+                    <span>Kotak</span>
+                  </button>
+                  <button type="button" class="pg-bank-tile" data-bank="Indian Bank">
+                    <span class="bank-mono" style="background:#0f766e;">IB</span>
+                    <span>Indian Bank</span>
+                  </button>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small text-muted-glass mb-1">Or Select Another Bank</label>
+                  <select id="pgOtherBankSelect" class="form-select liquid-input">
+                    <option value="">-- Choose from all Indian banks --</option>
+                    <option value="Canara Bank">Canara Bank</option>
+                    <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                    <option value="Bank of Baroda">Bank of Baroda</option>
+                    <option value="Indian Overseas Bank (IOB)">Indian Overseas Bank (IOB)</option>
+                    <option value="Federal Bank">Federal Bank</option>
+                    <option value="IDFC FIRST Bank">IDFC FIRST Bank</option>
+                  </select>
+                </div>
+
+                <div class="liquid-subtile p-3 mb-3 small text-muted-glass">
+                  <i class="bi bi-info-circle me-1 accent-icon"></i>
+                  Selected Bank: <strong class="text-white-adaptive" id="pgSelectedBankLabel">State Bank of India (SBI)</strong>. You will be redirected to a simulated Retail NetBanking approval screen.
+                </div>
+
+                <button type="button" id="pgPayNetbankBtn" class="btn btn-liquid-primary w-100 rounded-pill py-2 ripple-btn">
+                  Continue to NetBanking &bull; <span class="pg-btn-amt">₹199.00</span>
+                </button>
+              </div>
+
+              <!-- TAB 4: WALLETS & CAMPUS BALANCE -->
+              <div id="pgTab-wallet" class="pg-tab-pane d-none">
+                <div class="pg-wallet-option selected" data-wallet-id="campus">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="bank-mono" style="background: linear-gradient(135deg,#c21e56,#5e0b24); width:38px; height:38px; font-size:0.9rem;">
+                      <i class="bi bi-stars"></i>
+                    </span>
+                    <div>
+                      <div class="fw-bold small">SRM CampusPay Smart Wallet</div>
+                      <div class="small text-muted-glass">Available Balance: <strong id="pgWalletBalanceDisplay">₹2,500.00</strong></div>
+                    </div>
+                  </div>
+                  <span class="paid-badge">Instant</span>
+                </div>
+
+                <div class="pg-wallet-option" data-wallet-id="amazonpay">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="bank-mono" style="background:#f59e0b; width:38px; height:38px;">AP</span>
+                    <div>
+                      <div class="fw-bold small">Amazon Pay Balance</div>
+                      <div class="small text-muted-glass">Fast 1-tap OTP wallet verification</div>
+                    </div>
+                  </div>
+                  <i class="bi bi-chevron-right text-muted-glass"></i>
+                </div>
+
+                <div class="pg-wallet-option" data-wallet-id="paytm">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="bank-mono" style="background:#00baf2; width:38px; height:38px;">PT</span>
+                    <div>
+                      <div class="fw-bold small">Paytm Wallet</div>
+                      <div class="small text-muted-glass">Link mobile &amp; pay via OTP</div>
+                    </div>
+                  </div>
+                  <i class="bi bi-chevron-right text-muted-glass"></i>
+                </div>
+
+                <div class="pg-wallet-option" data-wallet-id="phonepe">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="bank-mono" style="background:#5f259f; width:38px; height:38px;">PP</span>
+                    <div>
+                      <div class="fw-bold small">PhonePe Wallet</div>
+                      <div class="small text-muted-glass">Instant cashback eligible</div>
+                    </div>
+                  </div>
+                  <i class="bi bi-chevron-right text-muted-glass"></i>
+                </div>
+
+                <div id="pgWalletError" class="pg-error-text mb-2"></div>
+
+                <button type="button" id="pgPayWalletBtn" class="btn btn-liquid-primary w-100 rounded-pill py-2 mt-2 ripple-btn">
+                  Pay <span class="pg-btn-amt">₹199.00</span> with Wallet
+                </button>
+              </div>
+            </div>
+
+            <!-- STAGE 2: PROCESSING / ENCRYPTING VIEW -->
+            <div id="pgProcessingView" class="pg-stage-view text-center py-4">
+              <div class="pg-orbital"></div>
+              <h5 class="fw-bold mb-1" id="pgProcTitle">Connecting to Payment Switch...</h5>
+              <p class="small text-muted-glass mb-2" id="pgProcSubtitle">Do not refresh or close this window</p>
+              <div class="pg-step-list">
+                <div class="pg-step-item" id="pgStep1"><i class="bi bi-circle"></i><span>Encrypting transaction payload (TLS 1.3)</span></div>
+                <div class="pg-step-item" id="pgStep2"><i class="bi bi-circle"></i><span>Routing to NPCI / Issuing Bank ACS</span></div>
+                <div class="pg-step-item" id="pgStep3"><i class="bi bi-circle"></i><span>Verifying authorization &amp; capturing INR</span></div>
+              </div>
+            </div>
+
+            <!-- STAGE 3A: 3D SECURE 2.0 BANK OTP SCREEN (Card / Wallet / Netbanking) -->
+            <div id="pgOtpView" class="pg-stage-view">
+              <div class="pg-acs-header">
+                <div>
+                  <div class="fw-bold small" id="pgAcsBankName">HDFC Bank &bull; 3D Secure 2.0</div>
+                  <div style="font-size: 0.72rem;" class="text-muted-glass" id="pgAcsInstrument">Visa •••• 4242</div>
+                </div>
+                <span class="cat-chip"><i class="bi bi-shield-lock-fill me-1 accent-icon"></i>ACS Verified</span>
+              </div>
+
+              <!-- Realistic Simulated SMS Banner -->
+              <div class="pg-sms-banner">
+                <div>
+                  <div class="fw-bold" style="font-size: 0.74rem;"><i class="bi bi-chat-dots-fill me-1 text-success"></i>SMS from <span id="pgSmsSender">VM-HDFCBK</span></div>
+                  <div style="font-size: 0.75rem;">Your OTP for <strong id="pgSmsAmount">₹199.00</strong> at CampusPulse is <strong class="fw-mono fs-6" id="pgSmsOtpCode">482910</strong>.</div>
+                </div>
+                <button type="button" id="pgAutofillOtpBtn" class="btn btn-sm btn-liquid-primary rounded-pill px-3 flex-shrink-0">Autofill</button>
+              </div>
+
+              <div class="text-center">
+                <p class="small text-muted-glass mb-1">Enter the 6-digit OTP sent to your registered mobile <strong>+91 •••••• 4012</strong></p>
+                <div class="pg-otp-boxes" id="pgOtpBoxes">
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                  <input type="text" inputmode="numeric" maxlength="1" class="pg-otp-digit" />
+                </div>
+                <div id="pgOtpError" class="pg-error-text mb-2"></div>
+                <div class="small text-muted-glass mb-3">
+                  <button type="button" id="pgResendOtpBtn" class="btn btn-link btn-sm p-0 text-decoration-none accent-icon" disabled>
+                    Resend OTP in <span id="pgResendTimer">30</span>s
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 mt-2">
+                <button type="button" id="pgOtpBackBtn" class="btn btn-liquid-clear rounded-pill px-4">Cancel</button>
+                <button type="button" id="pgSubmitOtpBtn" class="btn btn-liquid-primary rounded-pill flex-grow-1 py-2 ripple-btn">
+                  Verify &amp; Complete Payment
+                </button>
+              </div>
+            </div>
+
+            <!-- STAGE 3B: SIMULATED UPI COLLECT / UPI PIN PAD VIEW -->
+            <div id="pgUpiPinView" class="pg-stage-view text-center">
+              <div class="pg-acs-header text-start">
+                <div>
+                  <div class="fw-bold small" id="pgUpiAppHeader">UPI Collect Request</div>
+                  <div style="font-size: 0.72rem;" class="text-muted-glass">To: campuspulse@srmtrp &bull; <strong id="pgUpiPinAmt">₹199.00</strong></div>
+                </div>
+                <span class="cat-chip">NPCI UPI</span>
+              </div>
+
+              <p class="small text-muted-glass mb-1">Enter any 4-digit Demo UPI PIN to authorize payment</p>
+              <div class="pg-pin-dots" id="pgPinDots">
+                <span class="pg-pin-dot"></span>
+                <span class="pg-pin-dot"></span>
+                <span class="pg-pin-dot"></span>
+                <span class="pg-pin-dot"></span>
+              </div>
+
+              <div class="pg-keypad" id="pgUpiKeypad">
+                <button type="button" class="pg-key" data-key="1">1</button>
+                <button type="button" class="pg-key" data-key="2">2</button>
+                <button type="button" class="pg-key" data-key="3">3</button>
+                <button type="button" class="pg-key" data-key="4">4</button>
+                <button type="button" class="pg-key" data-key="5">5</button>
+                <button type="button" class="pg-key" data-key="6">6</button>
+                <button type="button" class="pg-key" data-key="7">7</button>
+                <button type="button" class="pg-key" data-key="8">8</button>
+                <button type="button" class="pg-key" data-key="9">9</button>
+                <button type="button" class="pg-key" data-key="clear"><i class="bi bi-x-lg"></i></button>
+                <button type="button" class="pg-key" data-key="0">0</button>
+                <button type="button" class="pg-key" data-key="back"><i class="bi bi-backspace"></i></button>
+              </div>
+
+              <div class="d-flex gap-2 justify-content-center">
+                <button type="button" id="pgUpiBackBtn" class="btn btn-liquid-clear btn-sm rounded-pill px-4">Cancel</button>
+                <button type="button" id="pgUpiQuickApproveBtn" class="btn btn-liquid-primary btn-sm rounded-pill px-4 ripple-btn">
+                  <i class="bi bi-check2-circle me-1"></i>Quick Approve (Demo)
+                </button>
+              </div>
+            </div>
+
+            <!-- STAGE 3C: SIMULATED NETBANKING PORTAL VIEW -->
+            <div id="pgNetbankView" class="pg-stage-view">
+              <div class="pg-acs-header">
+                <div>
+                  <div class="fw-bold small" id="pgNbBankTitle">State Bank of India &bull; Retail NetBanking</div>
+                  <div style="font-size: 0.72rem;" class="text-muted-glass">Merchant: SRM TRP CampusPulse &bull; <strong id="pgNbAmount">₹199.00</strong></div>
+                </div>
+                <span class="cat-chip"><i class="bi bi-bank me-1 accent-icon"></i>Secure Portal</span>
+              </div>
+
+              <div class="liquid-subtile p-3 mb-3">
+                <div class="mb-2">
+                  <label class="form-label small text-muted-glass mb-1">Demo Customer / User ID</label>
+                  <input type="text" id="pgNbUser" class="form-control liquid-input" value="SRM814726" />
+                </div>
+                <div class="mb-1">
+                  <label class="form-label small text-muted-glass mb-1">Transaction Password / MPIN</label>
+                  <input type="password" id="pgNbPass" class="form-control liquid-input" value="••••••••" />
+                </div>
+                <div style="font-size: 0.72rem;" class="text-muted-glass mt-2">
+                  <i class="bi bi-info-circle me-1"></i>Pre-filled demo credentials. Click below to proceed to Bank OTP.
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="button" id="pgNbBackBtn" class="btn btn-liquid-clear rounded-pill px-4">Cancel</button>
+                <button type="button" id="pgNbAuthorizeBtn" class="btn btn-liquid-primary rounded-pill flex-grow-1 py-2 ripple-btn">
+                  Login &amp; Send Bank OTP <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- STAGE 4: FAILURE & RETRY VIEW -->
+            <div id="pgFailedView" class="pg-stage-view text-center py-3">
+              <div class="bento-icon mx-auto mb-3" style="background: linear-gradient(145deg, #ef4444, #991b1b); width: 62px; height: 62px; font-size: 1.7rem;">
+                <i class="bi bi-x-lg"></i>
+              </div>
+              <h5 class="fw-bold mb-1" id="pgFailTitle">Payment Declined by Issuing Bank</h5>
+              <p class="small text-muted-glass mb-3" id="pgFailReason">Your bank declined this transaction. Please retry or choose another payment method.</p>
+              <div class="liquid-subtile p-3 mb-3 text-start small">
+                <div class="d-flex justify-content-between mb-1">
+                  <span class="text-muted-glass">Error Code</span>
+                  <span class="fw-mono fw-bold text-danger" id="pgFailCode">ERR_BANK_DECLINED</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted-glass">Attempt Reference</span>
+                  <span class="fw-mono" id="pgFailRef">pay_fail_0000</span>
+                </div>
+              </div>
+              <p style="font-size: 0.74rem;" class="text-muted-glass mb-3">
+                <i class="bi bi-shield-check me-1 text-success"></i>No money was charged. If debited, banks auto-refund within 3–5 business days.
+              </p>
+              <div class="d-flex gap-2 justify-content-center">
+                <button type="button" id="pgRetrySwitchBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">
+                  <i class="bi bi-arrow-repeat me-1"></i>Try Another Method
+                </button>
+                <button type="button" id="pgFailCloseBtn" class="btn btn-liquid-clear rounded-pill px-4">Close</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       OFFICIAL PAYMENT RECEIPT & TAX INVOICE MODAL
+       ====================================================================== -->
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-receipt-cutoff me-2 accent-icon"></i>Official Payment Receipt
+          </h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="printableReceipt" class="receipt-sheet">
+            <div class="text-center mb-3" id="receiptStatusHero">
+              <svg class="pg-check-svg" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="pg-check-circle" cx="26" cy="26" r="24" />
+                <path class="pg-check-mark" d="M15 27l7 7 15-16" />
+              </svg>
+              <span class="paid-badge mb-2" id="receiptStatusPill"><i class="bi bi-check-circle-fill"></i> PAYMENT CAPTURED</span>
+              <h3 class="fw-bold mb-0 mt-1" id="receiptAmountBig">₹199.00</h3>
+              <div class="small text-muted-glass" id="receiptItemLabel">AI &amp; Machine Learning Guild</div>
+            </div>
+
+            <div class="border-top border-liquid pt-2 mt-2">
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Merchant</span>
+                <span class="fw-semibold text-end">SRM TRP CampusPulse</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Payment ID</span>
+                <span class="fw-mono fw-semibold text-end" id="receiptPayId">pay_SRM26...</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">NPCI RRN / Bank Ref</span>
+                <span class="fw-mono text-end" id="receiptRrn">633612345678</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Order ID</span>
+                <span class="fw-mono text-end" id="receiptOrderId">ORD-2026-0001</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Date &amp; Time (IST)</span>
+                <span class="text-end" id="receiptTimestamp">02 Dec 2026, 06:50 PM</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Payment Method</span>
+                <span class="fw-semibold text-end" id="receiptMethod">UPI • shahin@okhdfcbank</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Student</span>
+                <span class="text-end" id="receiptStudent">Shahin Shiffa (CSE)</span>
+              </div>
+              <div class="receipt-kv d-none" id="receiptPromoRow">
+                <span class="text-muted-glass">Promo Discount</span>
+                <span class="text-success fw-semibold text-end" id="receiptPromoVal">-₹0.00</span>
+              </div>
+              <div class="receipt-kv">
+                <span class="text-muted-glass">Tax Summary</span>
+                <span class="text-end" id="receiptGstNote">Incl. 18% GST</span>
+              </div>
+            </div>
+
+            <div class="text-center mt-3 pt-2 border-top border-liquid" style="font-size: 0.68rem;">
+              <span class="text-muted-glass">Computer-generated e-receipt &bull; CampusPay INR Simulated Gateway</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid d-flex flex-wrap gap-2 justify-content-between">
+          <button type="button" id="receiptOpenPassBtn" class="btn btn-liquid-success btn-sm rounded-pill px-3 d-none">
+            <i class="bi bi-wallet2 me-1"></i>View Digital Pass
+          </button>
+          <div class="d-flex gap-2 ms-auto">
+            <button type="button" id="downloadReceiptBtn" class="btn btn-liquid-clear btn-sm rounded-pill px-3">
+              <i class="bi bi-download me-1"></i>Download
+            </button>
+            <button type="button" id="printReceiptBtn" class="btn btn-liquid-primary btn-sm rounded-pill px-3 ripple-btn">
+              <i class="bi bi-printer me-1"></i>Print / PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable 3D Holographic Apple Wallet Digital Membership Pass Modal -->
+  <div class="modal fade" id="passModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content liquid-modal">
+        <div class="modal-header border-liquid">
+          <h5 class="modal-title fw-bold">
+            <i class="bi bi-wallet2 me-2 accent-icon"></i>Digital Membership Pass
+          </h5>
+          <button type="button" class="btn-close modal-close-adaptive" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="printablePass" class="wallet-pass tilt-card p-4">
+            <div class="pass-holo-sheen" aria-hidden="true"></div>
+            <div class="d-flex justify-content-between align-items-start mb-4 position-relative">
+              <div>
+                <div class="small text-uppercase opacity-75 fw-semibold" style="letter-spacing: 0.12em;">
+                  SRM TRP Engineering College
+                </div>
+                <h5 id="passClubName" class="fw-bold mb-0 mt-1 text-white"></h5>
+              </div>
+              <span class="pass-status-pill" id="passStatusBadge">ACTIVE</span>
+            </div>
+
+            <div class="row g-3 mb-4 small text-white position-relative">
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">MEMBER NAME</div>
+                <div id="passStudentName" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">DEPARTMENT</div>
+                <div id="passDept" class="fw-semibold fs-6"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">REGISTER NO.</div>
+                <div id="passRegNo" class="fw-semibold"></div>
+              </div>
+              <div class="col-6">
+                <div class="opacity-75" style="font-size: 0.68rem;">ACADEMIC YEAR</div>
+                <div class="fw-semibold">2026 &ndash; 2027</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top border-white border-opacity-25 position-relative">
+              <div>
+                <div class="text-white opacity-75" style="font-size: 0.66rem;">PASS ID</div>
+                <div id="passIdCode" class="text-white fw-mono small fw-semibold"></div>
+              </div>
+              <i class="bi bi-qr-code text-white fs-1"></i>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-liquid">
+          <button type="button" class="btn btn-liquid-clear rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="printPassBtn" class="btn btn-liquid-primary rounded-pill px-4 ripple-btn">
+            <i class="bi bi-printer me-1"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="payment.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
